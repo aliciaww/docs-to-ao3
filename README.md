@@ -4,6 +4,12 @@ A Google Docs editor add-on that turns the active document into HTML for Archive
 
 [Project page](https://lycheelabs.dpdns.org/docs-to-ao3.html) · [Privacy policy](https://lycheelabs.dpdns.org/privacy.html) · [Terms](https://lycheelabs.dpdns.org/terms.html)
 
+## Demo
+
+![Docs to AO3 walkthrough showing the chapter list, preview, and HTML view](screenshots/docs-to-ao3-demo.gif)
+
+The walkthrough uses three views captured from a sample Google Doc. See [Demo creation](DEMO.md) for the capture and conversion steps.
+
 ## Screenshots
 
 ![Docs to AO3 open beside a sample Google Doc](screenshots/docs-to-ao3-overview.jpg)
