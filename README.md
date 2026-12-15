@@ -4,6 +4,14 @@ A Google Docs editor add-on that turns the active document into HTML for Archive
 
 [Project page](https://lycheelabs.dpdns.org/docs-to-ao3.html) · [Privacy policy](https://lycheelabs.dpdns.org/privacy.html) · [Terms](https://lycheelabs.dpdns.org/terms.html)
 
+## Screenshots
+
+![Docs to AO3 open beside a sample Google Doc](screenshots/docs-to-ao3-overview.jpg)
+
+The sidebar's HTML and export controls, shown in detail.
+
+<img src="screenshots/docs-to-ao3-sidebar.jpg" alt="Detail of the AO3 Formatter HTML tab and copy controls" width="330">
+
 ## Use it in your own Google Doc
 
 1. Open a Google Doc and choose **Extensions → Apps Script**.
