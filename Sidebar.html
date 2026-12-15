@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      color: #202124;
+      background: #f6f7f8;
+    }
+
+    .screen {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100%;
+    }
+
+    .screen.hidden {
+      display: none;
+    }
+
+    /* Shared Top Bar */
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e0e2e5;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .topbar-right-only {
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .topbar-title {
+      font-weight: 600;
+      font-size: 12.5px;
+      color: #202124;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn {
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      cursor: pointer;
+      border: 1px solid #dadce0;
+      background: #ffffff;
+      color: #202124;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f1f3f4;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .btn.active {
+      background: #f1f3f4;
+      border-color: #bdc1c6;
+    }
+
+    .btn-icon {
+      padding: 5px;
+      width: 28px;
+      height: 28px;
+      color: #3c4043;
+    }
+
+    .btn-icon svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    .btn-muted {
+      background: #f1f3f4;
+      border-color: #dadce0;
+      color: #202124;
+    }
+
+    .btn-muted:hover:not(:disabled) {
+      background: #e8eaed;
+    }
+
+    .btn-primary {
+      background: #990000;
+      border-color: #990000;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #7a0000;
+      border-color: #7a0000;
+    }
+
+    .btn-primary.copied,
+    .btn.copied {
+      background: #137333;
+      border-color: #137333;
+      color: #ffffff;
+    }
+
+    /* List Content */
+    .chapter-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .status-msg {
+      text-align: center;
+      color: #5f6368;
+      padding: 24px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .status-msg.error {
+      color: #990000;
+      background: #fce8e6;
+      border: 1px solid #f6aea9;
+      border-radius: 6px;
+      padding: 10px;
+      text-align: left;
+    }
+
+    /* Chapter Card */
+    .card {
+      background: #ffffff;
+      border: 1px solid #e0e2e5;
+      border-radius: 6px;
+      padding: 10px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .chapter-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: #f1f3f4;
+      border: 1px solid #e0e2e5;
+      color: #3c4043;
+      font-size: 11px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .card-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 12.5px;
+      color: #202124;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .card-words {
+      font-size: 11px;
+      color: #5f6368;
+      margin-top: 2px;
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .status-select {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 6px;
+      border-radius: 4px;
+      border: 1px solid #dadce0;
+      background: #f1f3f4;
+      color: #5f6368;
+      cursor: pointer;
+    }
+
+    .status-select.status-outline {
+      background: #f1f3f4;
+      border-color: #dadce0;
+      color: #5f6368;
+    }
+
+    .status-select.status-draft {
+      background: #fef7e0;
+      border-color: #f9ab00;
+      color: #b06000;
+    }
+
+    .status-select.status-complete {
+      background: #e6f4ea;
+      border-color: #1e8e3e;
+      color: #137333;
+    }
+
+    .status-select.status-posted {
+      background: #f3e8fd;
+      border-color: #9334e6;
+      color: #681da8;
+    }
+
+    /* Settings Screen */
+    .settings-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .settings-card {
+      background: #ffffff;
+      border: 1px solid #e0e2e5;
+      border-radius: 6px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .setting-label-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .setting-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .setting-desc {
+      font-size: 11px;
+      color: #5f6368;
+      line-height: 1.35;
+    }
+
+    .setting-select {
+      font-size: 12px;
+      padding: 4px 6px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #202124;
+      flex-shrink: 0;
+    }
+
+    .setting-input {
+      font-size: 12px;
+      padding: 4px 6px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #202124;
+      width: 110px;
+      flex-shrink: 0;
+    }
+
+    .setting-input:disabled {
+      background: #f1f3f4;
+      color: #5f6368;
+    }
+
+    .word-count-card {
+      background: #ffffff;
+      border: 1px solid #e0e2e5;
+      border-radius: 6px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .word-count-label {
+      color: #5f6368;
+      font-weight: 500;
+    }
+
+    .word-count-value {
+      color: #202124;
+      font-weight: 600;
+    }
+
+    .settings-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Compact Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 32px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #dadce0;
+      transition: background-color 0.15s ease;
+      border-radius: 18px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 14px;
+      width: 14px;
+      left: 2px;
+      bottom: 2px;
+      background-color: #ffffff;
+      transition: transform 0.15s ease;
+      border-radius: 50%;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .switch input:checked + .slider {
+      background-color: #990000;
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(14px);
+    }
+
+    /* Export Screen */
+    .export-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      background: #e8eaed;
+      border-radius: 5px;
+      padding: 2px;
+      gap: 2px;
+      width: 100%;
+      margin-bottom: 6px;
+    }
+
+    .view-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #5f6368;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .view-tab:hover:not(.active) {
+      color: #202124;
+    }
+
+    .view-tab.active {
+      background: #ffffff;
+      color: #202124;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .preview-card {
+      background: #ffffff;
+      border: 1px solid #e0e2e5;
+      border-radius: 6px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      padding: 16px 14px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .preview-prose {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #202124;
+    }
+
+    .preview-doc-title {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      color: #202124;
+      margin: 0 0 14px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    .preview-prose p {
+      margin: 0 0 10px 0;
+    }
+
+    .preview-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .preview-prose hr {
+      border: 0;
+      border-top: 1px solid #cccccc;
+      margin: 14px 0;
+    }
+
+    .preview-html {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #3c4043;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Export Panel */
+    .export-panel {
+      background: #ffffff;
+      border: 1px solid #e0e2e5;
+      border-radius: 6px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .export-panel-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #202124;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #f1f3f4;
+    }
+
+    .export-action-btn {
+      width: 100%;
+      padding: 7px 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Screen 1: Chapter List -->
+  <div class="screen" id="listScreen">
+    <div class="topbar topbar-right-only">
+      <button class="btn btn-icon" id="refreshBtn" onclick="loadChapters(false)" title="Refresh" aria-label="Refresh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </button>
+      <button class="btn btn-icon" id="settingsBtn" onclick="openSettingsScreen()" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="chapter-list" id="chapterList">
+      <div class="status-msg">Reading document...</div>
+    </div>
+  </div>
+
+  <!-- Screen 2: Settings -->
+  <div class="screen hidden" id="settingsScreen">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="btn" onclick="cancelSettings()">&larr; Back</button>
+        <span class="topbar-title">Settings</span>
+      </div>
+    </div>
+
+    <div class="settings-body">
+      <div class="settings-card">
+        <div class="setting-row">
+          <div class="setting-label-group">
+            <span class="setting-title">Split chapters by</span>
+          </div>
+          <select class="setting-select" id="splitMode">
+            <option value="TITLE">Title</option>
+            <option value="SUBTITLE">Subtitle</option>
+            <option value="HEADING1" selected>Heading 1</option>
+            <option value="HEADING2">Heading 2</option>
+            <option value="HEADING3">Heading 3</option>
+            <option value="TABS">Doc tabs</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label-group">
+            <span class="setting-title">Convert dividers</span>
+            <span class="setting-desc">Replace document dividers with &lt;hr /&gt;</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="convertDividers" checked onchange="updateCustomDividerState()">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label-group">
+            <span class="setting-title">Custom divider</span>
+            <span class="setting-desc">Optional line text to convert to &lt;hr /&gt;</span>
+          </div>
+          <input type="text" class="setting-input" id="customDivider" placeholder="e.g. ~*~">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label-group">
+            <span class="setting-title">Extra divider spacing</span>
+            <span class="setting-desc">Add blank lines before and after &lt;hr /&gt;</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="dividerSpacing">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label-group">
+            <span class="setting-title">Strip extra blank lines</span>
+            <span class="setting-desc">Remove unnecessary spacing between paragraphs</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="stripBlankLines" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label-group">
+            <span class="setting-title">Smart punctuation spacing</span>
+            <span class="setting-desc">Move stray spaces outside bold and italic formatting tags</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="smartSpacing" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="word-count-card">
+        <span class="word-count-label">Total word count</span>
+        <span class="word-count-value" id="totalWords">&mdash; words total</span>
+      </div>
+
+      <div class="settings-actions">
+        <button class="btn btn-primary" id="saveSettingsBtn" onclick="saveSettingsAndReturn()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 3: Export Chapter -->
+  <div class="screen hidden" id="exportScreen">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="btn" onclick="showListScreen()">&larr; Back</button>
+        <span class="chapter-num" id="exportChapterNum">1</span>
+        <span class="topbar-title" id="exportHeaderTitle">Chapter</span>
+      </div>
+    </div>
+
+    <div class="export-body">
+      <div>
+        <div class="view-tabs" role="tablist">
+          <button type="button" class="view-tab active" id="previewTabBtn" onclick="setPreviewMode(false)" role="tab" aria-selected="true">Preview</button>
+          <button type="button" class="view-tab" id="htmlTabBtn" onclick="setPreviewMode(true)" role="tab" aria-selected="false">HTML</button>
+        </div>
+        <div class="preview-card" id="previewCard"></div>
+      </div>
+
+      <div class="export-panel">
+        <div class="export-panel-title">Export</div>
+        <button class="btn export-action-btn" id="copyTitleBtn" onclick="copyExportTitle()">Copy Chapter Title</button>
+        <button class="btn btn-primary export-action-btn" id="copyHtmlBtn" onclick="copyExportHtml()">Copy AO3-compatible HTML</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentChapters = [];
+    let currentSettings = null;
+    let activeChapter = null;
+    let activeChapterNumber = 1;
+    let showingRawHtml = false;
+
+    const STATUS_OPTIONS = [
+      { value: 'outline', label: 'Outline' },
+      { value: 'draft', label: 'Draft' },
+      { value: 'complete', label: 'Complete' },
+      { value: 'posted', label: 'Posted' }
+    ];
+
+    function getSettings() {
+      return {
+        splitMode: document.getElementById('splitMode').value,
+        convertDividers: document.getElementById('convertDividers').checked,
+        customDivider: document.getElementById('customDivider').value.trim(),
+        dividerSpacing: document.getElementById('dividerSpacing').checked,
+        stripBlankLines: document.getElementById('stripBlankLines').checked,
+        smartSpacing: document.getElementById('smartSpacing').checked
+      };
+    }
+
+    function updateCustomDividerState() {
+      const convertEl = document.getElementById('convertDividers');
+      const customEl = document.getElementById('customDivider');
+      customEl.disabled = !convertEl.checked;
+    }
+
+    function applySettings(settings) {
+      if (!settings) return;
+      currentSettings = settings;
+      document.getElementById('splitMode').value = settings.splitMode || 'HEADING1';
+      document.getElementById('convertDividers').checked = settings.convertDividers !== false;
+      document.getElementById('customDivider').value = settings.customDivider || '';
+      document.getElementById('dividerSpacing').checked = settings.dividerSpacing === true;
+      document.getElementById('stripBlankLines').checked = settings.stripBlankLines !== false;
+      document.getElementById('smartSpacing').checked = settings.smartSpacing !== false;
+      updateCustomDividerState();
+    }
+
+    function openSettingsScreen() {
+      if (currentSettings) {
+        applySettings(currentSettings);
+      }
+      document.getElementById('listScreen').classList.add('hidden');
+      document.getElementById('settingsScreen').classList.remove('hidden');
+    }
+
+    function cancelSettings() {
+      if (currentSettings) {
+        applySettings(currentSettings);
+      }
+      document.getElementById('settingsScreen').classList.add('hidden');
+      document.getElementById('listScreen').classList.remove('hidden');
+    }
+
+    function saveSettingsAndReturn() {
+      const saveBtn = document.getElementById('saveSettingsBtn');
+      const refreshBtn = document.getElementById('refreshBtn');
+      const listEl = document.getElementById('chapterList');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+      refreshBtn.disabled = true;
+
+      google.script.run
+        .withSuccessHandler(function(data) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Save';
+          refreshBtn.disabled = false;
+          renderList(data);
+          document.getElementById('settingsScreen').classList.add('hidden');
+          document.getElementById('listScreen').classList.remove('hidden');
+        })
+        .withFailureHandler(function(err) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Save';
+          refreshBtn.disabled = false;
+          document.getElementById('settingsScreen').classList.add('hidden');
+          document.getElementById('listScreen').classList.remove('hidden');
+          listEl.innerHTML = '<div class="status-msg error">Could not save settings: ' +
+            escapeText(err && err.message ? err.message : String(err)) + '</div>';
+        })
+        .getFormattedChapters(getSettings());
+    }
+
+    function loadChapters(useSaved) {
+      const refreshBtn = document.getElementById('refreshBtn');
+      const listEl = document.getElementById('chapterList');
+      refreshBtn.disabled = true;
+      listEl.innerHTML = '<div class="status-msg">Reading document...</div>';
+
+      const settingsArg = useSaved ? null : getSettings();
+
+      google.script.run
+        .withSuccessHandler(function(data) {
+          refreshBtn.disabled = false;
+          renderList(data);
+        })
+        .withFailureHandler(function(err) {
+          refreshBtn.disabled = false;
+          document.getElementById('totalWords').textContent = '0 words total';
+          listEl.innerHTML = '<div class="status-msg error">Could not read document: ' +
+            escapeText(err && err.message ? err.message : String(err)) + '</div>';
+        })
+        .getFormattedChapters(settingsArg);
+    }
+
+    function applyStatusClass(selectEl, status) {
+      selectEl.className = 'status-select status-' + (status || 'outline');
+    }
+
+    function applyExportButtonStyle(btnEl, status) {
+      btnEl.className = status === 'complete' ? 'btn btn-primary' : 'btn btn-muted';
+    }
+
+    function renderList(data) {
+      if (data.settings) {
+        applySettings(data.settings);
+      }
+
+      currentChapters = data.chapters || [];
+      const totalWords = (data.totalWords || 0).toLocaleString();
+      document.getElementById('totalWords').textContent = totalWords + ' words total';
+
+      const listEl = document.getElementById('chapterList');
+      if (currentChapters.length === 0) {
+        listEl.innerHTML = '<div class="status-msg">No content found. Try changing Split chapters by in Settings.</div>';
+        return;
+      }
+
+      listEl.innerHTML = '';
+      currentChapters.forEach(function(ch, index) {
+        const chapterNum = index + 1;
+        const currentStatus = ch.status || 'outline';
+
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const top = document.createElement('div');
+        top.className = 'card-top';
+
+        const numEl = document.createElement('span');
+        numEl.className = 'chapter-num';
+        numEl.textContent = String(chapterNum);
+
+        const titleWrap = document.createElement('div');
+        titleWrap.className = 'card-title-wrap';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'card-title';
+        titleEl.textContent = ch.title;
+
+        const wordsEl = document.createElement('div');
+        wordsEl.className = 'card-words';
+        wordsEl.textContent = ch.wordCount.toLocaleString() + (ch.wordCount === 1 ? ' word' : ' words');
+
+        titleWrap.appendChild(titleEl);
+        titleWrap.appendChild(wordsEl);
+
+        top.appendChild(numEl);
+        top.appendChild(titleWrap);
+
+        const bottom = document.createElement('div');
+        bottom.className = 'card-bottom';
+
+        const statusSelect = document.createElement('select');
+        statusSelect.className = 'status-select';
+        STATUS_OPTIONS.forEach(function(opt) {
+          const optionEl = document.createElement('option');
+          optionEl.value = opt.value;
+          optionEl.textContent = opt.label;
+          if (currentStatus === opt.value) {
+            optionEl.selected = true;
+          }
+          statusSelect.appendChild(optionEl);
+        });
+        applyStatusClass(statusSelect, currentStatus);
+
+        const exportBtn = document.createElement('button');
+        exportBtn.textContent = 'Export \u2192';
+        applyExportButtonStyle(exportBtn, currentStatus);
+        exportBtn.onclick = function() {
+          openExportScreen(ch, chapterNum);
+        };
+
+        statusSelect.onchange = function() {
+          const prevStatus = ch.status || 'outline';
+          const nextStatus = statusSelect.value;
+          ch.status = nextStatus;
+          applyStatusClass(statusSelect, nextStatus);
+          applyExportButtonStyle(exportBtn, nextStatus);
+          statusSelect.disabled = true;
+
+          google.script.run
+            .withSuccessHandler(function(saved) {
+              statusSelect.disabled = false;
+              ch.status = saved.status;
+              statusSelect.value = saved.status;
+              applyStatusClass(statusSelect, saved.status);
+              applyExportButtonStyle(exportBtn, saved.status);
+            })
+            .withFailureHandler(function() {
+              statusSelect.disabled = false;
+              ch.status = prevStatus;
+              statusSelect.value = prevStatus;
+              applyStatusClass(statusSelect, prevStatus);
+              applyExportButtonStyle(exportBtn, prevStatus);
+            })
+            .saveChapterStatus(ch.key, nextStatus);
+        };
+
+        bottom.appendChild(statusSelect);
+        bottom.appendChild(exportBtn);
+
+        card.appendChild(top);
+        card.appendChild(bottom);
+        listEl.appendChild(card);
+      });
+    }
+
+    function openExportScreen(ch, chapterNum) {
+      activeChapter = ch;
+      activeChapterNumber = chapterNum;
+      showingRawHtml = false;
+
+      document.getElementById('exportChapterNum').textContent = String(chapterNum);
+      document.getElementById('exportHeaderTitle').textContent = ch.title;
+
+      renderPreviewCard();
+
+      document.getElementById('listScreen').classList.add('hidden');
+      document.getElementById('exportScreen').classList.remove('hidden');
+    }
+
+    function showListScreen() {
+      document.getElementById('exportScreen').classList.add('hidden');
+      document.getElementById('listScreen').classList.remove('hidden');
+    }
+
+    function setPreviewMode(raw) {
+      showingRawHtml = Boolean(raw);
+      renderPreviewCard();
+    }
+
+    function renderPreviewCard() {
+      if (!activeChapter) return;
+      const card = document.getElementById('previewCard');
+      const previewTab = document.getElementById('previewTabBtn');
+      const htmlTab = document.getElementById('htmlTabBtn');
+
+      previewTab.classList.toggle('active', !showingRawHtml);
+      previewTab.setAttribute('aria-selected', String(!showingRawHtml));
+      htmlTab.classList.toggle('active', showingRawHtml);
+      htmlTab.setAttribute('aria-selected', String(showingRawHtml));
+
+      if (showingRawHtml) {
+        card.innerHTML = '';
+        const pre = document.createElement('div');
+        pre.className = 'preview-html';
+        pre.textContent = activeChapter.html || '';
+        card.appendChild(pre);
+      } else {
+        const titleHtml = '<h2 class="preview-doc-title">' + escapeText(activeChapter.title) + '</h2>';
+        const bodyHtml = activeChapter.html || '<p><em>(Empty chapter)</em></p>';
+        card.innerHTML = '<div class="preview-prose">' + titleHtml + bodyHtml + '</div>';
+      }
+      card.scrollTop = 0;
+    }
+
+    function copyExportTitle() {
+      if (!activeChapter) return;
+      const btn = document.getElementById('copyTitleBtn');
+      copyToClipboard(activeChapter.title, btn, 'Copied Chapter Title', 'Copy Chapter Title');
+    }
+
+    function copyExportHtml() {
+      if (!activeChapter) return;
+      const btn = document.getElementById('copyHtmlBtn');
+      copyToClipboard(activeChapter.html, btn, 'Copied AO3-compatible HTML', 'Copy AO3-compatible HTML');
+    }
+
+    function copyToClipboard(text, btn, flashLabel, originalLabel) {
+      const onSuccess = function() {
+        btn.textContent = flashLabel;
+        btn.classList.add('copied');
+        setTimeout(function() {
+          btn.textContent = originalLabel;
+          btn.classList.remove('copied');
+        }, 1400);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(function() {
+          fallbackCopy(text, onSuccess);
+        });
+      } else {
+        fallbackCopy(text, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        if (document.execCommand('copy')) {
+          onSuccess();
+        }
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function escapeText(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      loadChapters(true);
+    });
+  </script>
+</body>
+</html>
