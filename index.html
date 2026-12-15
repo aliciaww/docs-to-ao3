@@ -3,74 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Docs to AO3 is a Google Docs add-on from Lychee Labs for formatting chapters as HTML for Archive of Our Own.">
-  <title>Lychee Labs | Docs to AO3</title>
+  <meta name="description" content="Lychee Labs projects and tools.">
+  <title>Lychee Labs</title>
   <style>
-    :root { color-scheme:light; --paper:#fbf7f0; --ink:#302729; --muted:#685a59; --berry:#74294e; --line:#e6d8d0; }
+    :root { color-scheme:light; --paper:#f5f0e6; --ink:#29251f; --berry:#74294e; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-    a { color:var(--berry); text-underline-offset:3px; }
-    a:focus-visible { outline:3px solid var(--berry); outline-offset:4px; }
-    .wrap { width:min(960px, calc(100% - 40px)); margin:0 auto; }
-    header { border-bottom:1px solid var(--line); }
-    nav { min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
-    .brand { display:flex; align-items:center; gap:10px; font-weight:750; color:var(--berry); text-decoration:none; letter-spacing:-.035em; font-size:1.15rem; }
-    .brand svg { width:32px; height:32px; }
-    nav .links, .actions, footer { display:flex; align-items:center; flex-wrap:wrap; gap:18px; }
-    .hero { padding:56px 0 30px; max-width:760px; }
-    .eyebrow { font-size:.8rem; color:var(--berry); font-weight:750; letter-spacing:.12em; text-transform:uppercase; }
-    h1 { font-size:clamp(2.8rem,8vw,5.3rem); line-height:1; letter-spacing:-.065em; margin:12px 0 20px; }
-    .hero p { color:var(--muted); font-size:clamp(1.1rem,2.4vw,1.35rem); margin:0 0 24px; }
-    .actions a { font-weight:650; }
-    .primary { background:var(--berry); color:white; text-decoration:none; padding:10px 17px; border-radius:9px; }
-    figure { margin:0 0 40px; }
-    figure img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:15px; }
-    figcaption { color:var(--muted); font-size:.9rem; margin-top:8px; }
-    section { border-top:1px solid var(--line); padding:26px 0; }
-    h2 { font-size:1.45rem; letter-spacing:-.035em; margin:0 0 10px; }
-    ol { margin:0; padding-left:1.3rem; }
-    footer { border-top:1px solid var(--line); padding:22px 0 32px; color:var(--muted); font-size:.9rem; }
-    @media(max-width:560px) { nav { align-items:flex-start; flex-direction:column; padding:14px 0; gap:8px; } .hero { padding-top:36px; } }
+    body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { width:min(1100px, calc(100% - 48px)); margin:0 auto; padding:56px 0 72px; }
+    h1 { font-size:clamp(3rem,8vw,5.5rem); line-height:1; letter-spacing:-.07em; margin:0 0 44px; font-weight:750; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr)); gap:22px; align-items:start; }
+    .tile { display:block; overflow:hidden; border-radius:20px; background:#f4c4ad; color:var(--ink); text-decoration:none; box-shadow:0 2px 0 rgba(70,38,30,.12); transition:transform .18s ease,box-shadow .18s ease; }
+    .tile:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(70,38,30,.16); }
+    .tile:focus-visible { outline:3px solid var(--berry); outline-offset:5px; }
+    .tile img { display:block; width:100%; aspect-ratio:1; object-fit:cover; }
+    .caption { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:15px 18px 17px; }
+    .title { font-weight:750; font-size:1.3rem; letter-spacing:-.04em; }
+    .arrow { font-size:1.3rem; color:var(--berry); }
+    @media(prefers-reduced-motion:reduce) { .tile { transition:none; } }
+    @media(max-width:560px) { main { width:calc(100% - 32px); padding-top:36px; } h1 { margin-bottom:30px; } }
   </style>
 </head>
 <body>
-  <header>
-    <nav class="wrap" aria-label="Main navigation">
-      <a class="brand" href="/">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="19" cy="23" r="14" fill="#b84d64"/><path d="M19 10C20 3 29 2 35 5c-4 7-10 9-16 5Z" fill="#74294e"/><g fill="#e79298"><circle cx="13" cy="18" r="2"/><circle cx="21" cy="16" r="2"/><circle cx="26" cy="23" r="2"/><circle cx="16" cy="26" r="2"/><circle cx="10" cy="24" r="1.5"/><circle cx="22" cy="31" r="1.5"/></g></svg>
-        Lychee Labs
+  <main>
+    <h1>Lychee Labs</h1>
+    <div class="grid">
+      <a class="tile" href="/docs-to-ao3.html">
+        <img src="/screenshots/docs-to-ao3-tile.jpg" alt="" width="768" height="768">
+        <span class="caption"><span class="title">Docs to AO3</span><span class="arrow" aria-hidden="true">↗</span></span>
       </a>
-      <div class="links"><a href="/docs-to-ao3.html">Project guide</a><a href="/privacy.html">Privacy</a></div>
-    </nav>
-  </header>
-  <main class="wrap">
-    <div class="hero">
-      <div class="eyebrow">Google Docs add-on</div>
-      <h1>Docs to AO3</h1>
-      <p>Prepare Google Docs chapters for Archive of Our Own. Preview your chapter, review the HTML, and copy it into the AO3 editor.</p>
-      <div class="actions">
-        <a class="primary" href="/docs-to-ao3.html">Setup and usage</a>
-        <a href="https://github.com/aliciaww/docs-to-ao3">Source code</a>
-      </div>
     </div>
-    <figure>
-      <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="/screenshots/docs-to-ao3-overview.jpg">
-        <img src="/screenshots/docs-to-ao3-demo.gif" alt="Three views of Docs to AO3 showing the chapter list, preview, and HTML copy controls" width="960" height="650">
-      </picture>
-      <figcaption>Docs to AO3 in a sample Google Doc. The walkthrough shows the chapter list, preview, and HTML view.</figcaption>
-    </figure>
-    <section>
-      <h2>How it works</h2>
-      <ol>
-        <li>Open the add-on from the Extensions menu in Google Docs.</li>
-        <li>Choose a chapter and select Export to review the preview.</li>
-        <li>Open the HTML tab and copy the AO3-compatible HTML.</li>
-      </ol>
-    </section>
   </main>
-  <div class="wrap">
-    <footer>Lychee Labs <a href="/docs-to-ao3.html">Docs to AO3 guide</a> <a href="/privacy.html">Privacy policy</a> <a href="/terms.html">Terms</a> <a href="mailto:docstoao3@googlegroups.com">Support</a></footer>
-  </div>
 </body>
 </html>

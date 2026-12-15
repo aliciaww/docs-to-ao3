@@ -16,6 +16,9 @@
     .intro { color:var(--muted); font-size:1.2rem; }
     section, footer { margin-top:36px; padding-top:24px; border-top:1px solid var(--line); }
     footer { color:var(--muted); font-size:.92rem; }
+    figure { margin:28px 0 0; }
+    figure img { display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--line); }
+    figcaption { color:var(--muted); font-size:.9rem; margin-top:8px; }
   </style>
 </head>
 <body>
@@ -23,6 +26,13 @@
   <nav><a href="/">Lychee Labs</a></nav>
   <h1>Docs to AO3</h1>
   <p class="intro">Format Google Docs chapters as HTML for Archive of Our Own. Preview the result and copy it from the sidebar.</p>
+  <figure>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="/screenshots/docs-to-ao3-overview.jpg">
+      <img src="/screenshots/docs-to-ao3-demo.gif" alt="Docs to AO3 chapter list, preview, and HTML copy controls" width="960" height="650">
+    </picture>
+    <figcaption>See the chapter list, preview, and HTML export in a sample Google Doc.</figcaption>
+  </figure>
   <section>
     <h2>Source and setup</h2>
     <p>The Apps Script code is available under the MIT License. Follow the setup guide to add it to your own Google Doc.</p>
