@@ -18,10 +18,6 @@ The sidebar's HTML and export controls, shown in detail.
 
 <img src="screenshots/docs-to-ao3-sidebar.jpg" alt="Detail of the AO3 Formatter HTML tab and copy controls" width="330">
 
-## Quick setup with a template
-
-[Make a copy of the Docs to AO3 starter template](https://docs.google.com/document/d/1BJQuhuHTeAVOHQ3qkbEk8-Hz5KeFkMay5NQN0dGxhF4/copy). The copy includes the bound Apps Script, sidebar, setup instructions, and sample text. Open **Extensions → Docs to AO3 → Open Sidebar** in your copy. Review Google's authorization prompt before using it. Delete the sample and instructions when you're ready to add your fic.
-
 ## Use it in your own Google Doc
 
 1. Open a Google Doc and choose **Extensions → Apps Script**.
